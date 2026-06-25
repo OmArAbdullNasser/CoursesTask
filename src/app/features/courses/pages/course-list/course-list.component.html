@@ -1,0 +1,118 @@
+<div class="page-wrapper">
+
+  <!-- Page Header -->
+  <app-page-header
+    title="Courses"
+    subtitle="Manage your course catalog">
+    <button class="btn btn--primary" id="add-course-btn" (click)="onAddCourse()" *appHasRole="'admin'">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+      </svg>
+      Add Course
+    </button>
+  </app-page-header>
+
+  <!-- Horizontal Filter Bar -->
+  <form class="filter-bar card mb-6" [formGroup]="filterForm" (ngSubmit)="applyFilters()">
+    <div class="filter-bar__inputs">
+      
+      <!-- Global Search -->
+      <div class="filter-input search-input-wrapper">
+        <svg xmlns="http://www.w3.org/2000/svg" class="search-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input id="q" type="text" class="form-control form-control--search" formControlName="q" placeholder="Global search..." autocomplete="off"/>
+      </div>
+
+      <!-- Specific Filters -->
+      <div class="filter-input">
+        <input id="courseName" type="text" class="form-control" formControlName="courseName" placeholder="Course Name" autocomplete="off"/>
+      </div>
+
+      <div class="filter-input">
+        <input id="instructorName" type="text" class="form-control" formControlName="instructorName" placeholder="Instructor" autocomplete="off"/>
+      </div>
+
+      <div class="filter-input select-wrapper">
+        <select id="category" class="form-control" formControlName="category" (change)="applyFilters()">
+          <option value="">All Categories</option>
+          <option value="Frontend">Frontend</option>
+          <option value="Backend">Backend</option>
+          <option value="Design">Design</option>
+          <option value="DevOps">DevOps</option>
+          <option value="Mobile">Mobile</option>
+        </select>
+      </div>
+
+      <div class="filter-input select-wrapper">
+        <select id="status" class="form-control" formControlName="status" (change)="applyFilters()">
+          <option value="">All Statuses</option>
+          <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+
+      <div class="filter-input">
+        <input id="duration" type="text" class="form-control" formControlName="duration" placeholder="Duration (h)" autocomplete="off" onkeypress="return event.charCode >= 48 && event.charCode <= 57"/>
+      </div>
+
+      <div class="filter-input">
+        <input id="price" type="text" class="form-control" formControlName="price" placeholder="Price" autocomplete="off" onkeypress="return event.charCode >= 48 && event.charCode <= 57 || event.charCode === 46"/>
+      </div>
+
+      <div class="filter-input filter-input--small">
+        <input id="courseId" type="text" class="form-control" formControlName="courseId" placeholder="ID" autocomplete="off" onkeypress="return event.charCode >= 48 && event.charCode <= 57"/>
+      </div>
+
+      <div class="filter-input select-wrapper">
+        <select id="sortOrder" class="form-control" formControlName="sortOrder" (change)="applyFilters()">
+          <option value="">Default Order</option>
+          <option value="recent">Recent First</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- Actions / Reset -->
+    <div class="filter-bar__actions">
+      <button type="button" class="btn btn--text text-danger" style="margin-right: 12px;" (click)="clearFilters()">
+        Clear Filters
+      </button>
+      <button type="submit" class="btn btn--primary">
+        Search
+      </button>
+    </div>
+  </form>
+
+  <!-- Data Table (actions inside rows) -->
+  <app-data-table
+    [columns]="columns"
+    [data]="courses"
+    [loading]="loading"
+    [currentSort]="currentSort"
+    [rowActions]="rowActions"
+    (sortChange)="onSort($event)"
+    (rowClick)="onRowClick($event)"
+    (actionClick)="onActionClick($event)">
+  </app-data-table>
+
+  <!-- Empty State -->
+  <app-empty-state
+    *ngIf="!loading && courses.length === 0"
+    title="No courses found"
+    subtitle="Try adjusting your search or filters, or add a new course."
+    actionLabel="Add New Course"
+    (actionClick)="onAddCourse()">
+  </app-empty-state>
+
+  <!-- Pagination -->
+  <app-pagination
+    *ngIf="!loading && meta.total > 0"
+    [currentPage]="meta.page"
+    [totalPages]="meta.totalPages"
+    [pageSize]="meta.limit"
+    [totalItems]="meta.total"
+    (pageChange)="onPageChange($event)"
+    (pageSizeChange)="onPageSizeChange($event)">
+  </app-pagination>
+
+</div>

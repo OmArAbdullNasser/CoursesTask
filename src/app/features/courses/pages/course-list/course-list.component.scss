@@ -1,0 +1,108 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.filter-bar {
+  padding: $space-4 $space-5;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &__inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+    align-items: center;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    border-top: $border;
+    padding-top: $space-3;
+    margin-top: -$space-2;
+  }
+}
+
+.filter-input {
+  min-width: 130px;
+  flex: 1 1 auto;
+
+  &.search-input-wrapper {
+    min-width: 220px;
+    flex: 2 1 auto;
+    position: relative;
+    
+    .search-icon {
+      position: absolute;
+      left: $space-3;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: $color-text-muted;
+      pointer-events: none;
+    }
+
+    .form-control--search {
+      padding-left: calc(#{$space-3} + 24px);
+    }
+  }
+
+  &--small {
+    min-width: 80px;
+    flex: 0.5 1 auto;
+  }
+}
+
+.form-control {
+  width: 100%;
+  padding: $space-2 $space-3;
+  border: 1px solid hsl(215, 20%, 75%); /* Clearer border */
+  border-radius: $radius-full; /* Pill-shaped modern filters */
+  background: $color-bg;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  transition: all $transition-fast;
+
+  &::placeholder { 
+    color: $color-text-muted; 
+    font-weight: $font-weight-medium;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    background: $color-surface;
+    box-shadow: $shadow-glow;
+  }
+}
+
+// Custom Select Wrapper for Chevron
+.select-wrapper {
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    right: $space-3;
+    top: 50%;
+    transform: translateY(-50%);
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid $color-text-secondary;
+    pointer-events: none;
+  }
+
+  select {
+    appearance: none;
+    padding-right: $space-6;
+    cursor: pointer;
+  }
+}
+
+.text-danger {
+  color: $color-error !important;
+  display: flex;
+  align-items: center;
+  &:hover { background: rgba($color-error, 0.05); }
+}

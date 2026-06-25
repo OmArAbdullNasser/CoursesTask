@@ -1,0 +1,96 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.topbar {
+  height: $topbar-height;
+  background-color: $color-surface;
+  border-bottom: $border;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 $space-6;
+  position: sticky;
+  top: 0;
+  z-index: $z-sticky - 1;
+
+  &__left, &__right {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+  }
+
+  &__menu-btn {
+    display: none;
+    @include respond-below(lg) {
+      display: flex;
+    }
+  }
+}
+
+.search-box {
+  position: relative;
+  width: 320px;
+
+  @include respond-below(md) {
+    display: none;
+  }
+
+  &__icon {
+    position: absolute;
+    left: $space-3;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: $color-text-muted;
+  }
+
+  &__input {
+    width: 100%;
+    padding: $space-2 $space-3 $space-2 $space-10;
+    border-radius: $radius-full;
+    border: 1px solid transparent;
+    background-color: $color-bg;
+    color: $color-text-primary;
+    font-size: $font-size-sm;
+    transition: all $transition-base;
+
+    &::placeholder {
+      color: $color-text-muted;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary-light;
+      background-color: $color-surface;
+      box-shadow: $shadow-glow;
+    }
+  }
+}
+
+.icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-full;
+  @include flex-center;
+  color: $color-text-secondary;
+  transition: all $transition-base;
+
+  &:hover {
+    background-color: $color-bg;
+    color: $color-text-primary;
+  }
+
+  &__badge {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    background-color: $color-error;
+    border-radius: $radius-full;
+    border: 2px solid $color-surface;
+    font-size: 0; // Hide the number, just show a dot for cleaner UI
+  }
+}

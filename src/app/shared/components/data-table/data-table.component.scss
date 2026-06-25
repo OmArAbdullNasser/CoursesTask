@@ -1,0 +1,144 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: $color-surface;
+  border: $border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  @include custom-scrollbar;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+
+  th {
+    padding: $space-3 $space-4;
+    border-bottom: $border;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background-color: $color-bg;
+    white-space: nowrap;
+    user-select: none;
+
+    &.sortable {
+      cursor: pointer;
+      &:hover { color: $color-text-primary; background-color: $color-surface-hover; }
+    }
+
+    &.sorted { color: $color-primary; }
+  }
+
+  td {
+    padding: $space-4;
+    border-bottom: $border;
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+    vertical-align: middle;
+  }
+
+  tbody tr {
+    transition: background-color $transition-fast;
+
+    &:last-child td { border-bottom: none; }
+  }
+
+  &__row {
+    cursor: pointer;
+    &:hover { background-color: $color-bg; }
+  }
+
+  &__empty {
+    text-align: center;
+    padding: $space-12 !important;
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+  }
+}
+
+// ─── SORT ICONS ───────────────────────────────────────────────────────────────
+.th-content {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.sort-icon {
+  display: inline-flex;
+  align-items: center;
+  width: 14px;
+  height: 14px;
+  opacity: 0.4;
+  transition: opacity $transition-fast;
+  svg { width: 14px; height: 14px; }
+  &.sort-asc, &.sort-desc { opacity: 1; color: $color-primary; }
+}
+
+// ─── ACTIONS COLUMN ───────────────────────────────────────────────────────────
+.col-actions { text-align: right; }
+
+.cell-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  padding: $space-1 $space-3;
+  border-radius: $radius-md;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all $transition-fast;
+  height: 30px;
+  white-space: nowrap;
+
+  svg { width: 13px; height: 13px; }
+
+  &--edit {
+    background: rgba($color-primary, 0.08);
+    color: $color-primary;
+    border-color: rgba($color-primary, 0.2);
+    &:hover {
+      background: rgba($color-primary, 0.15);
+      border-color: $color-primary;
+    }
+  }
+
+  &--delete {
+    background: rgba($color-error, 0.08);
+    color: $color-error;
+    border-color: rgba($color-error, 0.2);
+    &:hover {
+      background: rgba($color-error, 0.15);
+      border-color: $color-error;
+    }
+  }
+}
+
+// ─── SKELETON ROWS ────────────────────────────────────────────────────────────
+.skeleton-row td { border-bottom: $border; padding: $space-4; }
+
+.skeleton-cell {
+  display: block;
+  height: 16px;
+  border-radius: $radius-sm;
+  @include shimmer;
+  &--sm { width: 100px; }
+}

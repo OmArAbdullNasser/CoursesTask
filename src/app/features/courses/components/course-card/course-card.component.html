@@ -1,0 +1,50 @@
+<a [routerLink]="['/courses', course.id]" class="course-card card">
+  <div class="course-card__image-wrapper">
+    <img [src]="course.thumbnail" [alt]="course.title" class="course-card__image">
+    <div class="course-card__badge-wrapper">
+      <span class="badge" [ngClass]="'badge--' + course.status">{{ course.status }}</span>
+    </div>
+  </div>
+  
+  <div class="course-card__content">
+    <div class="course-card__meta">
+      <span class="course-card__category">{{ course.category }}</span>
+      <span class="course-card__rating">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="star-icon">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        {{ course.rating }}
+      </span>
+    </div>
+    
+    <h3 class="course-card__title" [title]="course.title">{{ course.title }}</h3>
+    
+    <p class="course-card__instructor">by {{ course.instructor }}</p>
+    
+    <div class="course-card__footer">
+      <div class="course-card__details">
+        <div class="detail-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          {{ course.duration | duration }}
+        </div>
+        <div class="detail-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          {{ course.enrollments }}
+        </div>
+      </div>
+      
+      <div class="course-card__price">
+        {{ course.price | currency }}
+      </div>
+    </div>
+    
+    <div class="course-card__actions">
+      <button class="btn btn--secondary btn--sm" (click)="onEdit($event)">Edit</button>
+      <button class="btn btn--danger btn--sm" (click)="onDelete($event)">Delete</button>
+    </div>
+  </div>
+</a>

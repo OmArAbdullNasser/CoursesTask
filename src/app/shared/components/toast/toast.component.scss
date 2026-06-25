@@ -1,0 +1,84 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.toast-container {
+  position: fixed;
+  bottom: $space-6;
+  right: $space-6;
+  z-index: 600;   // must be above $z-modal (400) and $z-toast (500)
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  width: 360px;
+  max-width: calc(100vw - #{$space-8});
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-4;
+  border-radius: $radius-lg;
+  border: 1px solid transparent;
+  box-shadow: $shadow-lg;
+  background: $color-surface;
+  animation: slideInToast $transition-base forwards;
+  pointer-events: auto;
+
+  &__icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    svg { width: 20px; height: 20px; }
+  }
+
+  &__message {
+    flex: 1;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+    line-height: $line-height-base;
+  }
+
+  &__close {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: $color-text-muted;
+    transition: color $transition-fast;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    svg { width: 16px; height: 16px; }
+
+    &:hover { color: $color-text-primary; }
+  }
+
+  // Type variants
+  &--success {
+    border-color: $color-success;
+    .toast__icon { color: $color-success; }
+  }
+
+  &--error {
+    border-color: $color-error;
+    .toast__icon { color: $color-error; }
+  }
+
+  &--warning {
+    border-color: $color-warning;
+    .toast__icon { color: $color-warning; }
+  }
+
+  &--info {
+    border-color: $color-info;
+    .toast__icon { color: $color-info; }
+  }
+}
+
+@keyframes slideInToast {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}

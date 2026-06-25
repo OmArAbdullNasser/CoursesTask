@@ -1,0 +1,124 @@
+<div class="page-wrapper">
+
+  <app-page-header
+    [title]="title"
+    [subtitle]="subtitle"
+    [breadcrumbs]="breadcrumbs">
+  </app-page-header>
+
+  <!-- Loading skeleton in edit mode -->
+  <div *ngIf="loading" class="card form-card">
+    <div class="skeleton-form">
+      <div class="skeleton-line skeleton-line--lg"></div>
+      <div class="form-row">
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line"></div>
+      </div>
+      <div class="form-row">
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line"></div>
+      </div>
+      <div class="skeleton-line skeleton-line--sm"></div>
+    </div>
+  </div>
+
+  <!-- Actual Form -->
+  <div *ngIf="!loading" class="card form-card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+      <!-- Row 1: Course Name + Instructor -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="courseName">Course Name <span class="required">*</span></label>
+          <input
+            id="courseName"
+            type="text"
+            class="form-control"
+            [class.is-invalid]="ctrl('courseName').touched && ctrl('courseName').invalid"
+            formControlName="courseName"
+            placeholder="e.g. Angular 19 Masterclass"/>
+          <span class="error-message" *ngIf="hasError('courseName', 'required')">Course name is required.</span>
+          <span class="error-message" *ngIf="hasError('courseName', 'minlength')">Must be at least 3 characters.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="instructorName">Instructor Name <span class="required">*</span></label>
+          <input
+            id="instructorName"
+            type="text"
+            class="form-control"
+            [class.is-invalid]="ctrl('instructorName').touched && ctrl('instructorName').invalid"
+            formControlName="instructorName"
+            placeholder="e.g. John Doe"/>
+          <span class="error-message" *ngIf="hasError('instructorName', 'required')">Instructor name is required.</span>
+        </div>
+      </div>
+
+      <!-- Row 2: Category + Status -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="category">Category <span class="required">*</span></label>
+          <select id="category" class="form-control" formControlName="category">
+            <option *ngFor="let cat of categoryOptions" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status <span class="required">*</span></label>
+          <select id="status" class="form-control" formControlName="status">
+            <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Row 3: Duration + Price -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="duration">Duration (hours) <span class="required">*</span></label>
+          <input
+            id="duration"
+            type="text"
+            class="form-control"
+            [class.is-invalid]="ctrl('duration').touched && ctrl('duration').invalid"
+            formControlName="duration"
+            onkeypress="return event.charCode >= 48 && event.charCode <= 57"/>
+          <span class="error-message" *ngIf="hasError('duration', 'required')">Duration is required.</span>
+          <span class="error-message" *ngIf="hasError('duration', 'min')">Must be at least 1 hour.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Price ($) <span class="required">*</span></label>
+          <input
+            id="price"
+            type="text"
+            class="form-control"
+            [class.is-invalid]="ctrl('price').touched && ctrl('price').invalid"
+            formControlName="price"
+            onkeypress="return event.charCode >= 48 && event.charCode <= 57 || event.charCode === 46"/>
+          <span class="error-message" *ngIf="hasError('price', 'required')">Price is required.</span>
+          <span class="error-message" *ngIf="hasError('price', 'min')">Price cannot be negative.</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button type="button" class="btn btn--secondary" (click)="onCancel()" id="cancel-btn">
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn btn--primary"
+          id="submit-btn"
+          [disabled]="saving">
+          <svg *ngIf="saving" class="spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+          </svg>
+          {{ saving ? 'Saving...' : (isEditMode ? 'Save Changes' : 'Create Course') }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+</div>

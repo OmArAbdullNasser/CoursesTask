@@ -1,0 +1,15 @@
+<!-- Global HTTP loading bar -->
+<div class="progress-bar" [class.progress-bar--active]="loading$ | async" aria-hidden="true">
+  <div class="progress-bar__track"></div>
+</div>
+
+<div class="app-layout">
+  <app-sidebar></app-sidebar>
+
+  <div class="app-main">
+    <app-topbar></app-topbar>
+    <main class="app-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+// ─── DESIGN TOKENS ────────────────────────────────────────────────────────────
+// Colors – Primary Palette (Indigo - Soft and comfortable)
+$color-primary:        hsl(239, 84%, 67%);   // Indigo
+$color-primary-dark:   hsl(239, 84%, 55%);
+$color-primary-light:  hsl(239, 84%, 85%);
+
+// Colors – Backgrounds and Surfaces
+$color-bg:             hsl(210, 33%, 98%);   // Very soft off-white background
+$color-surface:        hsl(0, 0%, 100%);     // Pure white cards
+$color-surface-hover:  hsl(210, 20%, 96%);   // Slight gray for hover states
+$color-border:         hsl(214, 32%, 91%);   // Very soft border color
+$color-border-hover:   hsl(214, 32%, 80%);
+
+// Colors – Text
+$color-text-primary:   hsl(222, 47%, 11%);   // Deep navy/charcoal for soft high-contrast
+$color-text-secondary: hsl(215, 20%, 45%);   // Muted gray
+$color-text-muted:     hsl(215, 15%, 65%);   // Light gray for placeholders
+
+// Colors – Status
+$color-success:        hsl(142, 71%, 45%);
+$color-success-bg:     hsl(142, 71%, 95%);
+$color-warning:        hsl(38,  92%, 50%);
+$color-warning-bg:     hsl(38,  92%, 95%);
+$color-error:          hsl(0,   84%, 60%);
+$color-error-bg:       hsl(0,   84%, 96%);
+$color-info:           hsl(199, 89%, 48%);
+$color-info-bg:        hsl(199, 89%, 95%);
+
+// ─── TYPOGRAPHY ───────────────────────────────────────────────────────────────
+$font-family-base:     'Inter', 'Segoe UI', sans-serif;
+$font-size-xs:         0.75rem;   // 12px
+$font-size-sm:         0.875rem;  // 14px
+$font-size-base:       1rem;      // 16px
+$font-size-lg:         1.125rem;  // 18px
+$font-size-xl:         1.25rem;   // 20px
+$font-size-2xl:        1.5rem;    // 24px
+$font-size-3xl:        1.875rem;  // 30px
+$font-size-4xl:        2.25rem;   // 36px
+
+$font-weight-regular:  400;
+$font-weight-medium:   500;
+$font-weight-semibold: 600;
+$font-weight-bold:     700;
+
+$line-height-tight:    1.25;
+$line-height-base:     1.6;       // Generous line height for comfort
+$line-height-relaxed:  1.75;
+
+// ─── SPACING ──────────────────────────────────────────────────────────────────
+$space-1:   0.25rem;   //  4px
+$space-2:   0.5rem;    //  8px
+$space-3:   0.75rem;   // 12px
+$space-4:   1rem;      // 16px
+$space-5:   1.25rem;   // 20px
+$space-6:   1.5rem;    // 24px
+$space-8:   2rem;      // 32px
+$space-10:  2.5rem;    // 40px
+$space-12:  3rem;      // 48px
+$space-16:  4rem;      // 64px
+
+// ─── LAYOUT ───────────────────────────────────────────────────────────────────
+$sidebar-width:        260px;
+$sidebar-collapsed:    72px;
+$topbar-height:        64px;
+$content-max-width:    1200px;
+
+// ─── BORDERS & RADIUS ─────────────────────────────────────────────────────────
+$radius-sm:   6px;
+$radius-md:   10px;
+$radius-lg:   16px;       // Softer, rounder corners
+$radius-xl:   24px;
+$radius-full: 9999px;
+
+$border-width: 1px;
+$border:       $border-width solid $color-border;
+
+// ─── SHADOWS ──────────────────────────────────────────────────────────────────
+// Soft, comfortable shadows instead of harsh drop shadows
+$shadow-sm:  0 1px 2px rgba(0, 0, 0, 0.04);
+$shadow-md:  0 4px 12px rgba(0, 0, 0, 0.05);
+$shadow-lg:  0 12px 24px rgba(0, 0, 0, 0.08);
+$shadow-glow: 0 0 0 3px rgba(99, 102, 241, 0.15); // Focus ring glow
+
+// ─── TRANSITIONS ──────────────────────────────────────────────────────────────
+$transition-fast:   150ms cubic-bezier(0.4, 0, 0.2, 1);
+$transition-base:   250ms cubic-bezier(0.4, 0, 0.2, 1);
+$transition-slow:   400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+// ─── Z-INDEX ──────────────────────────────────────────────────────────────────
+$z-dropdown:  100;
+$z-sticky:    200;
+$z-overlay:   300;
+$z-modal:     400;
+$z-toast:     500;

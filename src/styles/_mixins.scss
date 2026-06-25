@@ -1,0 +1,174 @@
+@use 'variables' as *;
+@use 'sass:map';
+
+// ─── RESPONSIVE BREAKPOINTS ───────────────────────────────────────────────────
+$breakpoints: (
+  'sm':  576px,
+  'md':  768px,
+  'lg':  992px,
+  'xl':  1200px,
+  'xxl': 1400px
+);
+
+@mixin respond-to($breakpoint) {
+  $value: map.get($breakpoints, $breakpoint);
+  @if $value {
+    @media (min-width: $value) { @content; }
+  } @else {
+    @warn "Breakpoint `#{$breakpoint}` not found in $breakpoints map.";
+  }
+}
+
+@mixin respond-below($breakpoint) {
+  $value: map.get($breakpoints, $breakpoint);
+  @if $value {
+    @media (max-width: ($value - 1px)) { @content; }
+  }
+}
+
+// ─── LAYOUT HELPERS ───────────────────────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// ─── TYPOGRAPHY HELPERS ───────────────────────────────────────────────────────
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// ─── SURFACE / CARD ───────────────────────────────────────────────────────────
+@mixin card($padding: $space-6) {
+  background: $color-surface;
+  border: $border;
+  border-radius: $radius-lg;
+  padding: $padding;
+  box-shadow: $shadow-sm;
+  transition: box-shadow $transition-base, transform $transition-base, border-color $transition-base;
+}
+
+@mixin card-hover {
+  &:hover {
+    box-shadow: $shadow-md;
+    border-color: $color-border-hover;
+    transform: translateY(-2px);
+  }
+}
+
+// ─── FORM INPUTS ──────────────────────────────────────────────────────────────
+@mixin input-base {
+  width: 100%;
+  padding: $space-3 $space-4;
+  border: 1px solid hsl(215, 20%, 75%); // Clearer border
+
+  border-radius: $radius-md;
+  background-color: $color-surface;
+  color: $color-text-primary;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  transition: all $transition-base;
+
+  &::placeholder {
+    color: $color-text-muted;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: $shadow-glow;
+  }
+
+  &:disabled {
+    background-color: $color-bg;
+    color: $color-text-muted;
+    cursor: not-allowed;
+  }
+}
+
+// ─── BUTTON ───────────────────────────────────────────────────────────────────
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: $space-2 $space-4;
+  border-radius: $radius-md;
+  font-family: $font-family-base;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all $transition-base;
+  white-space: nowrap;
+  text-decoration: none;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  
+  &:focus-visible {
+    outline: none;
+    box-shadow: $shadow-glow;
+  }
+}
+
+// ─── SCROLLBAR ────────────────────────────────────────────────────────────────
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar { width: 8px; height: 8px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb {
+    background: $color-border-hover;
+    border-radius: $radius-full;
+    &:hover { background: $color-text-muted; }
+  }
+}
+
+// ─── ANIMATIONS ───────────────────────────────────────────────────────────────
+@mixin shimmer {
+  background: linear-gradient(
+    90deg,
+    $color-bg 25%,
+    $color-border 50%,
+    $color-bg 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@mixin fade-in($duration: $transition-base) {
+  animation: fadeIn $duration forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

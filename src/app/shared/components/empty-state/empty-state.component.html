@@ -1,0 +1,13 @@
+<div class="empty-state">
+  <div class="empty-state__icon-wrapper">
+    <svg xmlns="http://www.w3.org/2000/svg" class="empty-state__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" [attr.d]="icon" />
+    </svg>
+  </div>
+  <h3 class="empty-state__title">{{ title }}</h3>
+  <p class="empty-state__subtitle">{{ subtitle }}</p>
+  
+  <button *ngIf="actionLabel" class="btn btn--primary mt-4" (click)="onActionClick()">
+    {{ actionLabel }}
+  </button>
+</div>

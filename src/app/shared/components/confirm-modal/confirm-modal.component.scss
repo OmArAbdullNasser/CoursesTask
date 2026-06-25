@@ -1,0 +1,82 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: $z-modal;
+  @include flex-center;
+  animation: fadeOverlay $transition-fast forwards;
+}
+
+@keyframes fadeOverlay {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-box {
+  background: $color-surface;
+  border: $border;
+  border-radius: $radius-xl;
+  padding: $space-8;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: $shadow-lg;
+  animation: slideUp $transition-base forwards;
+
+  @include respond-below(sm) {
+    margin: $space-4;
+    padding: $space-6;
+  }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-4;
+  margin-bottom: $space-8;
+}
+
+.modal-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-full;
+  background: $color-warning-bg;
+  color: $color-warning;
+  @include flex-center;
+
+  svg { width: 24px; height: 24px; }
+
+  &--danger {
+    background: $color-error-bg;
+    color: $color-error;
+  }
+}
+
+.modal-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin: 0 0 $space-1;
+}
+
+.modal-message {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin: 0;
+  line-height: $line-height-relaxed;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: $space-3;
+}

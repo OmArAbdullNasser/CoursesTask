@@ -1,0 +1,145 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.sidebar {
+  width: $sidebar-width;
+  height: 100vh;
+  background-color: $color-surface;
+  border-right: $border;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: $z-sticky;
+  transition: transform $transition-base;
+
+  @include respond-below(lg) {
+    transform: translateX(-100%);
+    &.open {
+      transform: translateX(0);
+      box-shadow: $shadow-lg;
+    }
+  }
+
+  &__brand {
+    height: $topbar-height;
+    display: flex;
+    align-items: center;
+    padding: 0 $space-6;
+    border-bottom: $border;
+  }
+
+  &__logo {
+    width: 32px;
+    height: 32px;
+    background: $color-primary-light;
+    color: $color-primary-dark;
+    border-radius: $radius-md;
+    @include flex-center;
+    margin-right: $space-3;
+    
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    letter-spacing: -0.02em;
+  }
+
+  &__nav {
+    flex: 1;
+    padding: $space-6 $space-4;
+    overflow-y: auto;
+    @include custom-scrollbar;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__item {
+    list-style: none;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    padding: $space-3 $space-4;
+    border-radius: $radius-md;
+    color: $color-text-secondary;
+    font-weight: $font-weight-medium;
+    transition: all $transition-base;
+
+    &:hover {
+      background-color: $color-bg;
+      color: $color-text-primary;
+    }
+
+    &.active {
+      background-color: $color-primary-light;
+      color: $color-primary-dark;
+      
+      .sidebar__icon {
+        color: $color-primary-dark;
+      }
+    }
+  }
+
+  &__icon {
+    width: 20px;
+    height: 20px;
+    margin-right: $space-3;
+    color: $color-text-muted;
+    transition: color $transition-base;
+  }
+
+  &__footer {
+    padding: $space-4;
+    border-top: $border;
+  }
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  padding: $space-2;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $color-bg;
+  }
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-full;
+  margin-right: $space-3;
+  object-fit: cover;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.user-role {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}

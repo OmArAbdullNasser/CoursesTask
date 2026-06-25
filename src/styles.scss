@@ -1,0 +1,143 @@
+// ─── GLOBAL STYLES ENTRY POINT ────────────────────────────────────────────────
+@use 'styles/reset';
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+@use 'styles/typography';
+
+// ─── GLOBAL BODY & APP SHELL ─────────────────────────────────────────────────
+body {
+  background-color: $color-bg;
+  color:            $color-text-primary;
+  font-family:      $font-family-base;
+  overflow-x:       hidden;
+  @include custom-scrollbar;
+}
+
+// ─── UTILITY CLASSES ──────────────────────────────────────────────────────────
+.container {
+  width:     100%;
+  max-width: $content-max-width;
+  margin:    0 auto;
+  padding:   0 $space-6;
+}
+
+.page-wrapper {
+  padding: $space-8 $space-6;
+  max-width: $content-max-width;
+  margin: 0 auto;
+  @media (max-width: 768px) { padding: $space-4; }
+}
+
+// Flexbox utilities
+.d-flex         { display: flex; }
+.align-center   { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between{ justify-content: space-between; }
+.flex-column    { flex-direction: column; }
+.flex-wrap      { flex-wrap: wrap; }
+.gap-2          { gap: $space-2; }
+.gap-3          { gap: $space-3; }
+.gap-4          { gap: $space-4; }
+.gap-6          { gap: $space-6; }
+
+// Spacing utilities
+.mt-2   { margin-top: $space-2; }
+.mt-4   { margin-top: $space-4; }
+.mb-2   { margin-bottom: $space-2; }
+.mb-4   { margin-bottom: $space-4; }
+.mb-6   { margin-bottom: $space-6; }
+.p-4    { padding: $space-4; }
+.p-6    { padding: $space-6; }
+
+// ─── COMPONENTS (GLOBAL) ──────────────────────────────────────────────────────
+
+// Card
+.card {
+  @include card;
+  @include card-hover;
+}
+
+// Badges
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: $space-1 $space-3;
+  border-radius: $radius-full;
+  font-size: 0.75rem;
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+
+  &--primary  { background: $color-primary-light; color: $color-primary-dark; }
+  &--success  { background: $color-success-bg;    color: $color-success; }
+  &--warning  { background: $color-warning-bg;    color: $color-warning; }
+  &--error    { background: $color-error-bg;      color: $color-error; }
+  &--default  { background: $color-bg;            color: $color-text-secondary; border: 1px solid $color-border; }
+
+  // Course status variants
+  &--active   { background: hsl(142, 71%, 93%); color: hsl(142, 71%, 30%); font-weight: $font-weight-semibold; }
+  &--draft    { background: hsl(38,  92%, 93%); color: hsl(38,  80%, 35%); }
+  &--archived { background: hsl(215, 15%, 91%); color: hsl(215, 15%, 40%); }
+}
+
+// Buttons
+.btn {
+  @include btn-base;
+
+  &--primary {
+    background-color: $color-primary;
+    color: white;
+    &:hover:not(:disabled) { background-color: $color-primary-dark; }
+  }
+
+  &--secondary {
+    background-color: $color-surface;
+    color: $color-text-primary;
+    border: 1px solid $color-border;
+    &:hover:not(:disabled) { 
+      background-color: $color-surface-hover;
+      border-color: $color-border-hover;
+    }
+  }
+
+  &--danger {
+    background-color: $color-error-bg;
+    color: $color-error;
+    &:hover:not(:disabled) { 
+      background-color: $color-error;
+      color: white;
+    }
+  }
+
+  &--text {
+    background-color: transparent;
+    color: $color-text-secondary;
+    &:hover:not(:disabled) { 
+      color: $color-text-primary;
+      background-color: $color-surface-hover;
+    }
+  }
+}
+
+// Forms
+.form-group {
+  margin-bottom: $space-4;
+  
+  label {
+    display: block;
+    margin-bottom: $space-2;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+  }
+
+  .form-control {
+    @include input-base;
+  }
+
+  .error-message {
+    display: block;
+    margin-top: $space-1;
+    font-size: $font-size-xs;
+    color: $color-error;
+  }
+}

@@ -1,0 +1,24 @@
+<div class="skeleton-wrapper">
+  <ng-container *ngFor="let i of countArray">
+    <!-- TEXT -->
+    <div *ngIf="type === 'text'" class="skeleton skeleton--text"></div>
+
+    <!-- CARD -->
+    <div *ngIf="type === 'card'" class="skeleton skeleton--card">
+      <div class="skeleton__image"></div>
+      <div class="skeleton__content">
+        <div class="skeleton__title"></div>
+        <div class="skeleton__line"></div>
+        <div class="skeleton__line skeleton__line--short"></div>
+      </div>
+    </div>
+
+    <!-- TABLE ROW -->
+    <div *ngIf="type === 'table-row'" class="skeleton skeleton--table-row">
+      <div class="skeleton__cell"></div>
+      <div class="skeleton__cell"></div>
+      <div class="skeleton__cell"></div>
+      <div class="skeleton__cell skeleton__cell--short"></div>
+    </div>
+  </ng-container>
+</div>

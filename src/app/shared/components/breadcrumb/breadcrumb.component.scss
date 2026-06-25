@@ -1,0 +1,39 @@
+@use '../../../../styles/variables' as *;
+
+.breadcrumb {
+  margin-bottom: $space-2;
+
+  &__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+  }
+
+  &__link {
+    color: $color-text-muted;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__current {
+    color: $color-text-primary;
+  }
+
+  &__separator {
+    width: 16px;
+    height: 16px;
+    color: $color-text-muted;
+    margin-left: $space-2;
+  }
+}

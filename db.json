@@ -1,0 +1,130 @@
+{
+  "courses": [
+    {
+      "id": 1,
+      "courseName": "Angular 19 Masterclass",
+      "instructorName": "John Doe",
+      "category": "Frontend",
+      "duration": 8,
+      "price": 49.99,
+      "status": "Active",
+      "createdDate": "2024-01-15T10:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "courseName": "RxJS Deep Dive",
+      "instructorName": "Jane Smith",
+      "category": "Frontend",
+      "duration": 6,
+      "price": 39.99,
+      "status": "Active",
+      "createdDate": "2024-02-01T10:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "courseName": "NgRx State Management",
+      "instructorName": "Alex Johnson",
+      "category": "Frontend",
+      "duration": 5,
+      "price": 34.99,
+      "status": "Draft",
+      "createdDate": "2024-03-10T10:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "courseName": "Node.js & Express API",
+      "instructorName": "Maria Garcia",
+      "category": "Backend",
+      "duration": 7,
+      "price": 44.99,
+      "status": "Active",
+      "createdDate": "2024-01-20T10:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "courseName": "UI/UX Design Fundamentals",
+      "instructorName": "Chris Lee",
+      "category": "Design",
+      "duration": 4,
+      "price": 29.99,
+      "status": "Archived",
+      "createdDate": "2023-12-01T10:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "courseName": "Docker & Kubernetes for Developers",
+      "instructorName": "Sam Wilson",
+      "category": "DevOps",
+      "duration": 10,
+      "price": 59.99,
+      "status": "Active",
+      "createdDate": "2024-04-05T10:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "courseName": "React Native Mobile Development",
+      "instructorName": "Priya Patel",
+      "category": "Mobile",
+      "duration": 12,
+      "price": 69.99,
+      "status": "Draft",
+      "createdDate": "2024-04-20T10:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "courseName": "PostgreSQL Advanced Techniques",
+      "instructorName": "David Kim",
+      "category": "Backend",
+      "duration": 6,
+      "price": 44.99,
+      "status": "Active",
+      "createdDate": "2024-02-15T10:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "courseName": "CSS Animations & Motion Design",
+      "instructorName": "Sofia Rossi",
+      "category": "Frontend",
+      "duration": 3,
+      "price": 25,
+      "status": "Archived",
+      "createdDate": "2023-11-10T10:00:00.000Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Frontend",
+      "slug": "frontend"
+    },
+    {
+      "id": 2,
+      "name": "Backend",
+      "slug": "backend"
+    },
+    {
+      "id": 3,
+      "name": "Design",
+      "slug": "design"
+    },
+    {
+      "id": 4,
+      "name": "DevOps",
+      "slug": "devops"
+    },
+    {
+      "id": 5,
+      "name": "Mobile",
+      "slug": "mobile"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Omar Admin",
+      "email": "admin@coursedash.com",
+      "role": "admin",
+      "token": "mock-jwt-token-admin-12345"
+    }
+  ]
+}

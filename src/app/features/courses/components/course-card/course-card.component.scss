@@ -1,0 +1,149 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  
+  &__image-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; // 16:9 aspect ratio
+    background-color: $color-bg;
+    overflow: hidden;
+  }
+
+  &__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-slow;
+  }
+
+  &__badge-wrapper {
+    position: absolute;
+    top: $space-3;
+    right: $space-3;
+  }
+
+  &__content {
+    padding: $space-4;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  &__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space-2;
+  }
+
+  &__category {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__rating {
+    display: flex;
+    align-items: center;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+    
+    .star-icon {
+      width: 16px;
+      height: 16px;
+      color: $color-warning;
+      margin-right: $space-1;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-base;
+    margin-bottom: $space-1;
+    color: $color-text-primary;
+    @include truncate(2);
+  }
+
+  &__instructor {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    margin-bottom: $space-4;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: auto;
+    padding-top: $space-4;
+    border-top: 1px solid $color-bg;
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  .detail-item {
+    display: flex;
+    align-items: center;
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    
+    svg {
+      width: 14px;
+      height: 14px;
+      margin-right: $space-2;
+      color: $color-text-muted;
+    }
+  }
+
+  &__price {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $space-2;
+    margin-top: $space-4;
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+    transition: all $transition-base;
+    
+    .btn {
+      flex: 1;
+      padding: $space-1 $space-2;
+      font-size: $font-size-xs;
+    }
+  }
+
+  &:hover {
+    .course-card__image {
+      transform: scale(1.05);
+    }
+
+    .course-card__actions {
+      opacity: 1;
+      visibility: visible;
+      height: 28px;
+    }
+  }
+}

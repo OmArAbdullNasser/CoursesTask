@@ -1,0 +1,54 @@
+@use '../../../styles/variables' as *;
+
+// ─── PROGRESS BAR ─────────────────────────────────────────────────────────────
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: $z-toast + 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity $transition-fast;
+
+  &--active {
+    opacity: 1;
+  }
+
+  &__track {
+    height: 100%;
+    background: $color-primary;
+    width: 0%;
+    animation: progressSlide 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes progressSlide {
+  0%   { width: 0%;   margin-left: 0;    }
+  50%  { width: 70%;  margin-left: 0;    }
+  100% { width: 5%;   margin-left: 100%; }
+}
+
+// ─── LAYOUT ───────────────────────────────────────────────────────────────────
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-left: $sidebar-width;
+
+  @media (max-width: 991px) {
+    margin-left: 0;
+  }
+}
+
+.app-content {
+  flex: 1;
+  background-color: $color-bg;
+}
