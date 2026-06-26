@@ -15,7 +15,7 @@ export class AuthService {
     id: 1,
     name: 'Omar Admin',
     email: 'admin@coursedash.com',
-    role: 'admin',
+    role: 'user',
     token: 'mock-jwt-token-admin-12345',
   });
 

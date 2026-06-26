@@ -1,4 +1,4 @@
-<div class="page-wrapper">
+<div class="page-wrapper" *ngIf="{ loading: facade.loading$ | async, saving: facade.saving$ | async } as vm">
 
   <app-page-header
     [title]="title"
@@ -7,7 +7,7 @@
   </app-page-header>
 
   <!-- Loading skeleton in edit mode -->
-  <div *ngIf="loading" class="card form-card">
+  <div *ngIf="vm.loading" class="card form-card">
     <div class="skeleton-form">
       <div class="skeleton-line skeleton-line--lg"></div>
       <div class="form-row">
@@ -23,7 +23,7 @@
   </div>
 
   <!-- Actual Form -->
-  <div *ngIf="!loading" class="card form-card">
+  <div *ngIf="!vm.loading" class="card form-card">
     <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
 
       <!-- Row 1: Course Name + Instructor -->
@@ -109,12 +109,12 @@
           type="submit"
           class="btn btn--primary"
           id="submit-btn"
-          [disabled]="saving">
-          <svg *ngIf="saving" class="spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          [disabled]="vm.saving">
+          <svg *ngIf="vm.saving" class="spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
           </svg>
-          {{ saving ? 'Saving...' : (isEditMode ? 'Save Changes' : 'Create Course') }}
+          {{ vm.saving ? 'Saving...' : (isEditMode ? 'Save Changes' : 'Create Course') }}
         </button>
       </div>
 

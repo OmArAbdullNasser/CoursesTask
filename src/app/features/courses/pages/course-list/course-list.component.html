@@ -83,36 +83,38 @@
     </div>
   </form>
 
-  <!-- Data Table (actions inside rows) -->
-  <app-data-table
-    [columns]="columns"
-    [data]="courses"
-    [loading]="loading"
-    [currentSort]="currentSort"
-    [rowActions]="rowActions"
-    (sortChange)="onSort($event)"
-    (rowClick)="onRowClick($event)"
-    (actionClick)="onActionClick($event)">
-  </app-data-table>
+  <ng-container *ngIf="{ loading: facade.loading$ | async, courses: facade.courses$ | async, meta: facade.pagination$ | async } as vm">
+    <!-- Data Table (actions inside rows) -->
+    <app-data-table
+      [columns]="columns"
+      [data]="vm.courses || []"
+      [loading]="vm.loading || false"
+      [currentSort]="currentSort"
+      [rowActions]="rowActions"
+      (sortChange)="onSort($event)"
+      (rowClick)="onRowClick($event)"
+      (actionClick)="onActionClick($event)">
+    </app-data-table>
 
-  <!-- Empty State -->
-  <app-empty-state
-    *ngIf="!loading && courses.length === 0"
-    title="No courses found"
-    subtitle="Try adjusting your search or filters, or add a new course."
-    actionLabel="Add New Course"
-    (actionClick)="onAddCourse()">
-  </app-empty-state>
+    <!-- Empty State -->
+    <app-empty-state
+      *ngIf="!vm.loading && (vm.courses?.length || 0) === 0"
+      title="No courses found"
+      subtitle="Try adjusting your search or filters, or add a new course."
+      actionLabel="Add New Course"
+      (actionClick)="onAddCourse()">
+    </app-empty-state>
 
-  <!-- Pagination -->
-  <app-pagination
-    *ngIf="!loading && meta.total > 0"
-    [currentPage]="meta.page"
-    [totalPages]="meta.totalPages"
-    [pageSize]="meta.limit"
-    [totalItems]="meta.total"
-    (pageChange)="onPageChange($event)"
-    (pageSizeChange)="onPageSizeChange($event)">
-  </app-pagination>
+    <!-- Pagination -->
+    <app-pagination
+      *ngIf="!vm.loading && vm.meta && vm.meta.total > 0"
+      [currentPage]="vm.meta.page"
+      [totalPages]="vm.meta.totalPages"
+      [pageSize]="vm.meta.limit"
+      [totalItems]="vm.meta.total"
+      (pageChange)="onPageChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)">
+    </app-pagination>
+  </ng-container>
 
 </div>

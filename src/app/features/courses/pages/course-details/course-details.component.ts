@@ -1,10 +1,9 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 
-import { CoursesService }       from '../../services/courses.service';
+import { CoursesFacade } from '../../facades/courses.facade';
 import { Course }               from '../../models/course.model';
-import { NotificationService }  from '../../../../core/services/notification.service';
 import { ConfirmModalService }  from '../../../../shared/components/confirm-modal/confirm-modal.service';
 import { PageHeaderComponent }  from '../../../../shared/components/page-header/page-header.component';
 import { BreadcrumbItem }       from '../../../../shared/components/breadcrumb/breadcrumb.component';
@@ -17,75 +16,53 @@ import { HasRoleDirective }     from '../../../../shared/directives/has-role.dir
   imports: [CommonModule, RouterModule, PageHeaderComponent, HasRoleDirective],
   templateUrl: './course-details.component.html',
   styleUrls:   ['./course-details.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class CourseDetailsComponent implements OnInit {
+export class CourseDetailsComponent implements OnInit, OnDestroy {
   private readonly route          = inject(ActivatedRoute);
   private readonly router         = inject(Router);
-  private readonly coursesService = inject(CoursesService);
-  private readonly notif          = inject(NotificationService);
+  readonly facade                 = inject(CoursesFacade);
   private readonly modal          = inject(ConfirmModalService);
 
-  course:  Course | null = null;
-  loading  = true;
-  deleting = false;
-
-  get breadcrumbs(): BreadcrumbItem[] {
+  getBreadcrumbs(courseName: string | undefined): BreadcrumbItem[] {
     return [
       { label: 'Dashboard', route: '/' },
       { label: 'Courses',   route: '/courses' },
-      { label: this.course?.courseName ?? 'Details' },
+      { label: courseName ?? 'Details' },
     ];
   }
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
-      this.loadCourse(isNaN(+id) ? id : +id);
+      this.facade.loadCourse(isNaN(+id) ? id : +id);
     } else {
       this.router.navigate(['/courses']);
     }
   }
 
-  private loadCourse(id: string | number): void {
-    this.loading = true;
-    this.coursesService.getById(id).subscribe({
-      next: (course: Course) => {
-        this.course  = course;
-        this.loading = false;
-      },
-      error: (err: Error) => {
-        this.notif.error(err.message);
-        this.router.navigate(['/courses']);
-      },
-    });
+  ngOnDestroy(): void {
+    this.facade.clearSelectedCourse();
   }
 
-  onEdit(): void {
-    if (this.course) this.router.navigate(['/courses', this.course.id, 'edit']);
+  onEdit(course: Course): void {
+    this.router.navigate(['/courses', course.id, 'edit']);
   }
 
-  async onDelete(): Promise<void> {
-    if (!this.course) return;
-
+  async onDelete(course: Course): Promise<void> {
     const confirmed = await this.modal.open({
       title:        'Delete Course',
-      message:      `Are you sure you want to delete "${this.course.courseName}"? This action cannot be undone.`,
+      message:      `Are you sure you want to delete "${course.courseName}"? This action cannot be undone.`,
       confirmLabel: 'Yes, Delete',
       danger:       true,
     });
 
     if (!confirmed) return;
 
-    this.deleting = true;
-    this.coursesService.delete(this.course.id).subscribe({
+    this.facade.deleteCourse(course.id).subscribe({
       next: () => {
-        this.notif.success(`"${this.course!.courseName}" was deleted.`);
         this.router.navigate(['/courses']);
-      },
-      error: (err: Error) => {
-        this.notif.error(err.message);
-        this.deleting = false;
-      },
+      }
     });
   }
 }

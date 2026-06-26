@@ -1,13 +1,10 @@
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { Subject } from 'rxjs';
-import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
 
-import { CoursesService }      from '../../services/courses.service';
-import { Course, CourseStatus, CourseQueryParams, PaginatedResult } from '../../models/course.model';
-import { NotificationService } from '../../../../core/services/notification.service';
+import { CoursesFacade } from '../../facades/courses.facade';
+import { Course, CourseStatus, CourseQueryParams } from '../../models/course.model';
 import { ConfirmModalService } from '../../../../shared/components/confirm-modal/confirm-modal.service';
 
 import { PageHeaderComponent }  from '../../../../shared/components/page-header/page-header.component';
@@ -26,18 +23,14 @@ import { HasRoleDirective }     from '../../../../shared/directives/has-role.dir
   ],
   templateUrl: './course-list.component.html',
   styleUrls:   ['./course-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CourseListComponent implements OnInit, OnDestroy {
-  private readonly coursesService = inject(CoursesService);
-  private readonly notif          = inject(NotificationService);
-  private readonly modal          = inject(ConfirmModalService);
-  private readonly router         = inject(Router);
-  private readonly destroy$       = new Subject<void>();
+  readonly facade = inject(CoursesFacade);
+  private readonly modal  = inject(ConfirmModalService);
+  private readonly router = inject(Router);
 
   // ── State ──────────────────────────────────────────────────────────────────
-  courses:   Course[]                = [];
-  meta:      PaginatedResult<Course> = { data: [], total: 0, page: 1, limit: 5, totalPages: 1 };
-  loading    = false;
   showAdvancedFilters = false;
   
   private readonly fb = inject(FormBuilder);
@@ -62,6 +55,7 @@ export class CourseListComponent implements OnInit, OnDestroy {
     this.showAdvancedFilters = !this.showAdvancedFilters;
   }
 
+  // Local queryParams logic
   queryParams: CourseQueryParams = {
     page:  1,
     limit: 5,
@@ -95,29 +89,14 @@ export class CourseListComponent implements OnInit, OnDestroy {
 
   // ── Lifecycle ──────────────────────────────────────────────────────────────
   ngOnInit(): void {
-    // Note: Immediate search for dropdowns is now handled directly in HTML via (change) event
     this.loadCourses();
   }
 
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
+  ngOnDestroy(): void { /* required by OnDestroy contract */ }
 
   // ── Data ───────────────────────────────────────────────────────────────────
   loadCourses(): void {
-    this.loading = true;
-    this.coursesService.getAll(this.queryParams).subscribe({
-      next: (result) => {
-        this.courses = result.data;
-        this.meta    = result;
-        this.loading = false;
-      },
-      error: (err: Error) => {
-        this.notif.error(err.message);
-        this.loading = false;
-      },
-    });
+    this.facade.loadCourses(this.queryParams);
   }
 
   applyFilters(): void {
@@ -157,7 +136,6 @@ export class CourseListComponent implements OnInit, OnDestroy {
       courseId: '',
       sortOrder: ''
     });
-    // Automatically apply after clearing
     this.applyFilters();
   }
 
@@ -165,7 +143,6 @@ export class CourseListComponent implements OnInit, OnDestroy {
   onSort(sort: SortState): void {
     this.queryParams = { ...this.queryParams, sort: sort.field as keyof Course, order: sort.order, page: 1 };
     
-    // Sync dropdown state with table column click
     if (sort.field === 'createdDate' && sort.order === 'desc') {
       this.filterForm.patchValue({ sortOrder: 'recent' }, { emitEvent: false });
     } else {
@@ -189,7 +166,6 @@ export class CourseListComponent implements OnInit, OnDestroy {
     this.router.navigate(['/courses', course.id]);
   }
 
-  /** Routes action button clicks from DataTable to the right handler */
   onActionClick(event: { action: string; row: Course }): void {
     if (event.action === 'edit')   this.editCourse(event.row);
     if (event.action === 'delete') this.deleteCourse(event.row);
@@ -214,12 +190,10 @@ export class CourseListComponent implements OnInit, OnDestroy {
 
     if (!confirmed) return;
 
-    this.coursesService.delete(course.id).subscribe({
+    this.facade.deleteCourse(course.id, course.courseName).subscribe({
       next: () => {
-        this.notif.success(`"${course.courseName}" deleted successfully.`);
         this.loadCourses();
-      },
-      error: (err: Error) => this.notif.error(err.message),
+      }
     });
   }
 }
